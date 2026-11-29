@@ -280,11 +280,11 @@
     "rgDate": "2026-12-07"
   },
   "2026-12-07": {
-    "interneId": null,
-    "interneName": "Marie-Camille",
-    "fullName": "Marie-Camille",
-    "rawName": "Marie-Camille",
-    "isRadioB": false,
+    "interneId": "nathanael",
+    "interneName": "Nathanaël",
+    "fullName": "Nathanaël SEBBAN",
+    "isRadioB": true,
+    "rawName": "Nathanaël",
     "rgDate": "2026-12-08"
   },
   "2026-12-08": {
@@ -408,11 +408,11 @@
     "rgDate": "2026-12-23"
   },
   "2026-12-23": {
-    "interneId": null,
-    "interneName": "Dina",
-    "fullName": "Dina",
-    "rawName": "Dina",
-    "isRadioB": false,
+    "interneId": "nathanael",
+    "interneName": "Nathanaël",
+    "fullName": "Nathanaël SEBBAN",
+    "isRadioB": true,
+    "rawName": "Nathanaël",
     "rgDate": "2026-12-24"
   },
   "2026-12-24": {
@@ -1184,11 +1184,11 @@
     "rgDate": "2027-03-30"
   },
   "2027-03-30": {
-    "interneId": "oussama",
-    "interneName": "Oussama",
-    "fullName": "Oussama TALIB",
+    "interneId": "milan",
+    "interneName": "Milan",
+    "fullName": "Milan KORSEC",
     "isRadioB": true,
-    "rawName": "Oussamma",
+    "rawName": "Milan",
     "rgDate": "2027-03-31"
   },
   "2027-03-31": {
