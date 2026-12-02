@@ -302,6 +302,87 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       padding: 12px 16px calc(var(--safe-bottom) + 80px);
     }
 
+    /* Barre de progression du semestre */
+    .sem-progress {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .sem-progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .sem-progress-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .sem-progress-title span { font-weight: 600; color: var(--text-muted, #64748B); font-size: 11.5px; margin-left: 4px; }
+    .sem-progress-pct {
+      font-size: 22px; font-weight: 900; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #0EA5E9, #2DD4BF 55%, #A78BFA);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .sem-track-wrap { position: relative; margin: 0 9px; padding-bottom: 30px; }
+    .sem-track {
+      position: relative; height: 12px; border-radius: 999px;
+      background: #E2E8F0; box-shadow: inset 0 1px 2px rgba(15,23,42,0.12);
+      overflow: hidden;
+    }
+    .sem-fill {
+      position: absolute; inset: 0 auto 0 0; border-radius: 999px;
+      background: linear-gradient(90deg, #0EA5E9 0%, #2DD4BF 55%, #A78BFA 100%);
+      box-shadow: 0 0 10px rgba(14,165,233,0.45);
+      transition: width 0.9s cubic-bezier(.2,.8,.2,1);
+    }
+    .sem-fill::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      background-size: 60px 100%; background-repeat: no-repeat;
+      animation: semShine 2.6s ease-in-out infinite;
+    }
+    @keyframes semShine { 0% { background-position: -60px 0; } 100% { background-position: calc(100% + 60px) 0; } }
+    @media (prefers-reduced-motion: reduce) { .sem-fill::after { animation: none; } .sem-fill { transition: none; } }
+    .sem-step {
+      position: absolute; top: -3px; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; pointer-events: none;
+    }
+    .sem-step-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #CBD5E1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 900; color: #FFFFFF; line-height: 1;
+    }
+    .sem-step.reached .sem-step-dot { background: #0284C7; border-color: #BAE6FD; box-shadow: 0 0 0 2px rgba(2,132,199,0.25); }
+    .sem-step.next .sem-step-dot { border-color: #0EA5E9; animation: semPulse 1.8s ease-in-out infinite; }
+    @keyframes semPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(14,165,233,0.45); } 50% { box-shadow: 0 0 0 5px rgba(14,165,233,0); } }
+    .sem-step-label {
+      margin-top: 3px; font-size: 10px; font-weight: 800; color: var(--text-muted, #64748B);
+      white-space: nowrap; text-align: center; line-height: 1.15;
+    }
+    .sem-step-label small { display: block; font-weight: 600; font-size: 9.5px; opacity: 0.85; }
+    .sem-step.reached .sem-step-label { color: #0369A1; }
+    .sem-step:first-child .sem-step-label { transform: translateX(calc(50% - 9px)); text-align: left; }
+    .sem-step:last-child .sem-step-label { transform: translateX(calc(-50% + 9px)); text-align: right; }
+    .sem-progress-foot {
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--text-muted, #64748B); font-weight: 600;
+    }
+    .sem-progress-foot strong { color: var(--text); }
+    @media (max-width: 520px) {
+      .sem-step-label small { display: none; }
+      .sem-progress-pct { font-size: 19px; }
+    }
+    html[data-theme="dark"] .sem-progress { background: linear-gradient(135deg, var(--bg-card) 0%, #0C1A2E 100%); border-color: var(--border); }
+    html[data-theme="dark"] .sem-track { background: #1E293B; }
+    html[data-theme="dark"] .sem-step-dot { background: #0F172A; border-color: #334155; }
+    html[data-theme="dark"] .sem-step.reached .sem-step-dot { background: #0EA5E9; border-color: #0C4A6E; }
+    html[data-theme="dark"] .sem-step.reached .sem-step-label { color: #7DD3FC; }
+
     /* Bandeau résumé compact */
     .summary-strip {
       background: #FFFFFF;
@@ -3192,6 +3273,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   </header>
 
   <main class="container">
+    <!-- Barre de progression du semestre -->
+    <section class="sem-progress" id="semesterProgress" aria-label="Progression du semestre"></section>
+
     <!-- Bandeau Espace Chef (affiché uniquement dans l'Espace Chef) -->
     <div id="chefPlanningBanner" style="display:none;"></div>
 
@@ -8508,8 +8592,68 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       renderTabContent();
     }
 
+    // Barre de progression du semestre (basée sur la date réelle du jour)
+    function renderSemesterProgress() {
+      const el = document.getElementById("semesterProgress");
+      if (!el) return;
+      const sem = (STATE && STATE.semester) || {};
+      const startIso = sem.startDate || "2026-11-02";
+      const endIso = sem.endDate || "2027-04-30";
+      const toUTC = (iso) => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+      const DAY = 86400000;
+      const now = new Date();
+      const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const start = toUTC(startIso), end = toUTC(endIso);
+      const totalDays = Math.round((end - start) / DAY) + 1;
+      const elapsed = Math.min(totalDays, Math.max(0, Math.round((todayUTC - start) / DAY) + 1));
+      const pct = todayUTC < start ? 0 : Math.min(100, (elapsed / totalDays) * 100);
+      const pctTxt = pct >= 100 ? "100" : pct.toFixed(pct < 10 ? 1 : 0);
+      const totalWeeks = Math.ceil(totalDays / 7);
+      const week = Math.min(totalWeeks, Math.max(1, Math.ceil(elapsed / 7)));
+      const remaining = Math.max(0, totalDays - elapsed);
+      const fmt = (utc) => new Date(utc).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" }).replace(".", "");
+      const steps = [
+        { p: 0, label: "Début" },
+        { p: 25, label: "25 %" },
+        { p: 50, label: "Mi-semestre" },
+        { p: 75, label: "75 %" },
+        { p: 100, label: "Fin 🎓" }
+      ].map(st => ({ ...st, utc: start + Math.round(((totalDays - 1) * st.p) / 100) * DAY }));
+      const nextIdx = steps.findIndex(st => pct < st.p);
+      const stepsHtml = steps.map((st, i) => {
+        const reached = pct >= st.p && todayUTC >= start;
+        const cls = reached ? "reached" : (i === nextIdx ? "next" : "");
+        return `<div class="sem-step ${cls}" style="left:${st.p}%">
+          <div class="sem-step-dot">${reached ? "✓" : ""}</div>
+          <div class="sem-step-label">${st.label}<small>${fmt(st.utc)}</small></div>
+        </div>`;
+      }).join("");
+      let nextTxt = "Semestre terminé — bravo à tous ! 🎉";
+      if (todayUTC < start) nextTxt = `Début dans <strong>${Math.round((start - todayUTC) / DAY)} j</strong>`;
+      else if (nextIdx > -1) {
+        const d = Math.max(0, Math.round((steps[nextIdx].utc - todayUTC) / DAY));
+        nextTxt = `Prochain palier <strong>${steps[nextIdx].label}</strong> dans <strong>${d} j</strong>`;
+      }
+      el.innerHTML = `
+        <div class="sem-progress-head">
+          <div class="sem-progress-title">⏳ ${sem.title || "Semestre"}<span>Semaine ${week}/${totalWeeks} • Jour ${elapsed}/${totalDays}</span></div>
+          <div class="sem-progress-pct">${pctTxt} %</div>
+        </div>
+        <div class="sem-track-wrap">
+          <div class="sem-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}">
+            <div class="sem-fill" style="width:${pct}%"></div>
+          </div>
+          ${stepsHtml}
+        </div>
+        <div class="sem-progress-foot">
+          <span>${nextTxt}</span>
+          <span>Encore <strong>${remaining} j</strong> (fin le ${fmt(end)})</span>
+        </div>`;
+    }
+
     function renderAll() {
       renderChefModeUI();
+      renderSemesterProgress();
       renderInterneSelector();
       renderPersonalBanner();
       renderTabContent();
