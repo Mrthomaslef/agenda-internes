@@ -337,6 +337,28 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     @media (prefers-reduced-motion: reduce) { .sem-fill { transition: none; } }
     html[data-theme="dark"] .sem-step.now { border-color: #0F172A; }
 
+    /* Jours avec ≥ 2 internes absents (liste compacte, clair/sombre) */
+    .crowd-list { display: flex; flex-direction: column; gap: 6px; }
+    .crowd-row {
+      display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 4px 10px;
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; touch-action: manipulation;
+      background: rgba(234, 88, 12, 0.08); border: 1px solid rgba(234, 88, 12, 0.25);
+      color: var(--text); font-size: 12.5px; min-width: 0;
+    }
+    .crowd-row.crowd-crit { background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.35); }
+    .crowd-date { font-weight: 700; white-space: nowrap; }
+    .crowd-badge {
+      background: #EA580C; color: #FFFFFF; font-weight: 800; font-size: 11px;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .crowd-crit .crowd-badge { background: #DC2626; }
+    .crowd-names { min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+    .crowd-names span { color: var(--text-muted); opacity: 1 !important; }
+    @media (max-width: 520px) {
+      .crowd-row { grid-template-columns: 1fr auto; }
+      .crowd-names { grid-column: 1 / -1; font-size: 12px; }
+    }
+
     /* Bandeau résumé compact */
     .summary-strip {
       background: #FFFFFF;
@@ -9937,12 +9959,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const rows = upcoming.map(d => {
         const list = byDate[d];
         const names = list.map(a => `${getInterneById(a.interneId).shortName} <span style="opacity:.7">(${absTypeShort(a.type)}${a.status === "approved" ? "" : " ⏳"})</span>`).join(", ");
-        const sev = list.length >= 3 ? "#DC2626" : "#EA580C";
-        return `<tr style="background:${list.length >= 3 ? '#FEE2E2' : '#FFEDD5'};">
-            <td style="font-weight:700; white-space:nowrap; cursor:pointer;" onclick="setCurrentDate('${d}')">${formatDateFr(d, true)}</td>
-            <td style="white-space:nowrap;"><span class="poste-pill" style="background:${sev}; color:#fff;">${list.length} absents</span></td>
-            <td>${names}</td>
-          </tr>`;
+        const lvl = list.length >= 3 ? "crit" : "warn";
+        return `<div class="crowd-row crowd-${lvl}" onclick="setCurrentDate('${d}')" title="Ouvrir ce jour dans le planning">
+            <span class="crowd-date">${formatDateFr(d, true)}</span>
+            <span class="crowd-badge">${list.length} abs.</span>
+            <span class="crowd-names">${names}</span>
+          </div>`;
       }).join("");
       return `
         <div class="card" style="margin-bottom:12px; border-left:4px solid #DC2626;">
@@ -9952,9 +9974,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <div style="font-size:12px; color:var(--text-muted);">${upcoming.length} jour${upcoming.length > 1 ? 's' : ''} à venir${pastCount ? ` • ${pastCount} passé${pastCount > 1 ? 's' : ''}` : ''} • congés, formations, repos de garde (hors week-ends et refusés)</div>
             </div>
           </div>
-          ${upcoming.length ? `<div class="week-table-wrap"><table class="planning-table">
-            <thead><tr><th style="width:150px;">Date</th><th style="width:110px;">Absents</th><th>Internes</th></tr></thead>
-            <tbody>${rows}</tbody></table></div>` : `<div style="font-size:12.5px; color:var(--text-muted); padding:4px 0;">Aucun jour à venir avec 2 internes absents ou plus.</div>`}
+          ${upcoming.length ? `<div class="crowd-list">${rows}</div>` : `<div style="font-size:12.5px; color:var(--text-muted); padding:4px 0;">Aucun jour à venir avec 2 internes absents ou plus.</div>`}
         </div>`;
     }
 
