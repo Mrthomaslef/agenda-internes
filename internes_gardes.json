@@ -56,11 +56,11 @@
     "rgDate": "2026-11-09"
   },
   "2026-11-09": {
-    "interneId": null,
-    "interneName": "Marie-Camille",
-    "fullName": "Marie-Camille",
-    "rawName": "Marie-Camille",
-    "isRadioB": false,
+    "interneId": "nathanael",
+    "interneName": "Nathanaël",
+    "fullName": "Nathanaël SEBBAN",
+    "isRadioB": true,
+    "rawName": "Nathanaël",
     "rgDate": "2026-11-10"
   },
   "2026-11-10": {
@@ -129,9 +129,9 @@
   },
   "2026-11-18": {
     "interneId": null,
-    "interneName": "Marie-Camille",
-    "fullName": "Marie-Camille",
-    "rawName": "Marie-Camille",
+    "interneName": "Laila",
+    "fullName": "Laila",
+    "rawName": "Laila",
     "isRadioB": false,
     "rgDate": "2026-11-19"
   },
@@ -345,17 +345,17 @@
   },
   "2026-12-15": {
     "interneId": null,
-    "interneName": "Eden",
-    "fullName": "Eden",
-    "rawName": "Eden",
+    "interneName": "PM",
+    "fullName": "PM",
+    "rawName": "PM",
     "isRadioB": false,
     "rgDate": "2026-12-16"
   },
   "2026-12-16": {
     "interneId": null,
-    "interneName": "PM",
-    "fullName": "PM",
-    "rawName": "PM",
+    "interneName": "Eden",
+    "fullName": "Eden",
+    "rawName": "Eden",
     "isRadioB": false,
     "rgDate": "2026-12-17"
   },
@@ -368,11 +368,11 @@
     "rgDate": "2026-12-18"
   },
   "2026-12-18": {
-    "interneId": "oussama",
-    "interneName": "Oussama",
-    "fullName": "Oussama TALIB",
+    "interneId": "nathanael",
+    "interneName": "Nathanaël",
+    "fullName": "Nathanaël SEBBAN",
     "isRadioB": true,
-    "rawName": "Oussamma",
+    "rawName": "Nathanaël",
     "rgDate": "2026-12-19"
   },
   "2026-12-19": {
@@ -464,11 +464,11 @@
     "rgDate": "2026-12-30"
   },
   "2026-12-30": {
-    "interneId": null,
-    "interneName": "Dina",
-    "fullName": "Dina",
-    "rawName": "Dina",
-    "isRadioB": false,
+    "interneId": "oussama",
+    "interneName": "Oussama",
+    "fullName": "Oussama TALIB",
+    "isRadioB": true,
+    "rawName": "Oussamma",
     "rgDate": "2026-12-31"
   },
   "2026-12-31": {
@@ -624,19 +624,19 @@
     "rgDate": "2027-01-19"
   },
   "2027-01-19": {
-    "interneId": "milan",
-    "interneName": "Milan",
-    "fullName": "Milan KORSEC",
-    "isRadioB": true,
-    "rawName": "Milan",
-    "rgDate": "2027-01-20"
-  },
-  "2027-01-20": {
     "interneId": null,
     "interneName": "PM",
     "fullName": "PM",
     "rawName": "PM",
     "isRadioB": false,
+    "rgDate": "2027-01-20"
+  },
+  "2027-01-20": {
+    "interneId": "milan",
+    "interneName": "Milan",
+    "fullName": "Milan KORSEC",
+    "isRadioB": true,
+    "rawName": "Milan",
     "rgDate": "2027-01-21"
   },
   "2027-01-21": {
@@ -656,11 +656,11 @@
     "rgDate": "2027-01-23"
   },
   "2027-01-23": {
-    "interneId": "oussama",
-    "interneName": "Oussama",
-    "fullName": "Oussama TALIB",
+    "interneId": "nathanael",
+    "interneName": "Nathanaël",
+    "fullName": "Nathanaël SEBBAN",
     "isRadioB": true,
-    "rawName": "Oussamma",
+    "rawName": "Nathanaël",
     "rgDate": "2027-01-24"
   },
   "2027-01-24": {
@@ -952,11 +952,11 @@
     "rgDate": "2027-03-01"
   },
   "2027-03-01": {
-    "interneId": "oussama",
-    "interneName": "Oussama",
-    "fullName": "Oussama TALIB",
+    "interneId": "gabriel",
+    "interneName": "Gabriel",
+    "fullName": "Gabriel COTTIN",
     "isRadioB": true,
-    "rawName": "Oussamma",
+    "rawName": "Gabriel",
     "rgDate": "2027-03-02"
   },
   "2027-03-02": {
@@ -1288,11 +1288,11 @@
     "rgDate": "2027-04-12"
   },
   "2027-04-12": {
-    "interneId": "oussama",
-    "interneName": "Oussama",
-    "fullName": "Oussama TALIB",
+    "interneId": "gabriel",
+    "interneName": "Gabriel",
+    "fullName": "Gabriel COTTIN",
     "isRadioB": true,
-    "rawName": "Oussamma",
+    "rawName": "Gabriel",
     "rgDate": "2027-04-13"
   },
   "2027-04-13": {

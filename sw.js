@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cochin-internes-2026-11-29T19:09:13.135722+00:00';
+const CACHE_NAME = 'cochin-internes-2026-12-02T09:07:49.489956+00:00';
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
