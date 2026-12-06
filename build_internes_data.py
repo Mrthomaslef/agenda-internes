@@ -3720,9 +3720,11 @@ def generate_semester_schedule(absences: list[dict], chefs_planning: dict | None
                 for h_chk in ("am", "pm")
                 if schedule[d_iso]["byInterne"][iid_chk][h_chk] == "1/2 journée libre"
             )
-            if w_off_cnt > 2:
+            # Semaine avec jour férié (Noël, Nouvel An…) : postes fermés en cascade → 3 demi-offs tolérés
+            max_offs = 2 if len(active_chk_isos) >= 5 else 3
+            if w_off_cnt > max_offs:
                 raise RuntimeError(
-                    f"ERREUR : L'interne {iid_chk} a {w_off_cnt} demi-offs (> 2 autorisés) sur la semaine du {iso_chk_list[0]}"
+                    f"ERREUR : L'interne {iid_chk} a {w_off_cnt} demi-offs (> {max_offs} autorisés) sur la semaine du {iso_chk_list[0]}"
                 )
 
     return schedule
