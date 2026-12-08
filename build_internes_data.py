@@ -3679,6 +3679,67 @@ def generate_semester_schedule(absences: list[dict], chefs_planning: dict | None
                 notes_combined = [x for x in (by_int["noe"].get("noteAm", ""), by_int["noe"].get("notePm", "")) if x]
                 by_int["noe"]["note"] = " • ".join(notes_combined)
 
+    # 5D. Filet de sécurité : semaines écourtées (férié) avec postes fermés en cascade dans le planning chefs.
+    #     Si un interne dépasse le plafond hebdomadaire de demi-offs, échanger l'un de ses demi-offs avec
+    #     un co-interne moins « off » qui tient un poste sur la même demi-journée (couverture inchangée).
+    off_code = "1/2 journée libre"
+
+    def _rebalance_week_offs(iso_list: list[str]) -> None:
+        act = [d for d in iso_list if not schedule[d].get("holiday")]
+        cap = 2 if len(act) >= 5 else 3
+
+        def n_offs(iid: str) -> int:
+            return sum(1 for d in act for h in ("am", "pm") if schedule[d]["byInterne"][iid][h] == off_code)
+
+        for _ in range(20):
+            over = sorted((i for i in all_interne_ids if n_offs(i) > cap), key=n_offs, reverse=True)
+            if not over:
+                return
+            done = False
+            for o_id in over:
+                cands = []
+                for d in act:
+                    wd = datetime.date.fromisoformat(d).weekday()
+                    by_int = schedule[d]["byInterne"]
+                    for h in ("am", "pm"):
+                        if by_int[o_id][h] != off_code:
+                            continue
+                        if h == "pm" and wd in (1, 4):
+                            continue  # pas de demi-off mardi/vendredi PM
+                        oh = "pm" if h == "am" else "am"
+                        noe_on_sau = by_int.get("noe", {}).get(h) == "TDM SAU"
+                        for g_id in all_interne_ids:
+                            if g_id == o_id or n_offs(g_id) + 1 >= n_offs(o_id) or n_offs(g_id) + 1 > cap:
+                                continue
+                            p = by_int[g_id][h]
+                            if p in non_active_codes:
+                                continue
+                            if by_int[g_id][oh] == off_code:
+                                continue  # éviter une journée entière off pour le co-interne
+                            if by_int[o_id][oh] == p:
+                                continue  # même poste toute la journée interdit
+                            if p == "TDM SAU" and (noe_on_sau or o_id not in senior_interne_ids or g_id not in senior_interne_ids):
+                                continue  # binôme Socle / couverture senior intacts
+                            cands.append((n_offs(g_id), 1 if g_id == "noe" else 0, d, h, g_id))
+                if not cands:
+                    continue
+                _, _, d, h, g_id = min(cands)
+                by_int = schedule[d]["byInterne"]
+                nk = "noteAm" if h == "am" else "notePm"
+                by_int[o_id][h], by_int[g_id][h] = by_int[g_id][h], off_code
+                by_int[o_id][nk] = "" if g_id == "noe" else by_int[g_id].get(nk, "")
+                by_int[g_id][nk] = "Demi-off hebdomadaire (rééquilibrage semaine fériée)"
+                for iid_n in (o_id, g_id):
+                    st_n = by_int[iid_n]
+                    st_n["note"] = " • ".join(x for x in (st_n.get("noteAm", ""), st_n.get("notePm", "")) if x)
+                done = True
+                break
+            if not done:
+                return
+
+    for _iso_list in weeks_map.values():
+        _rebalance_week_offs(_iso_list)
+
     for d_iso, day_obj in schedule.items():
         if not day_obj.get("holiday"):
             wd_chk = datetime.date.fromisoformat(d_iso).weekday()

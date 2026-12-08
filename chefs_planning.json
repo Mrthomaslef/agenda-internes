@@ -2391,7 +2391,7 @@
       },
       {
         "poste": "1/2 journée libre",
-        "doc": "TL/YA",
+        "doc": "TL/YA/AE",
         "demiOff": true
       }
     ],
@@ -2403,7 +2403,7 @@
       },
       {
         "poste": "TDM OLLIER 4 (SAU)",
-        "doc": "AE"
+        "doc": "AC"
       },
       {
         "poste": "TDM ACHARD 1",
@@ -2411,7 +2411,8 @@
       },
       {
         "poste": "IRM",
-        "doc": "AC"
+        "doc": "FERMÉ",
+        "closed": true
       },
       {
         "poste": "ECHO",
@@ -2429,7 +2430,7 @@
       },
       {
         "poste": "1/2 journée libre",
-        "doc": "TL/YA",
+        "doc": "TL/YA/AE",
         "demiOff": true
       }
     ],
@@ -2550,8 +2551,7 @@
       },
       {
         "poste": "ECHO",
-        "doc": "FERMÉ",
-        "closed": true
+        "doc": "MH(14h/15h)"
       },
       {
         "poste": "CONSULTATION",
@@ -2573,15 +2573,15 @@
       },
       {
         "poste": "TDM OLLIER 4 (SAU)",
-        "doc": "MH"
+        "doc": "SL"
       },
       {
         "poste": "TDM OLLIER 3",
-        "doc": "MH"
+        "doc": "SL"
       },
       {
         "poste": "IRM 3T",
-        "doc": "SL"
+        "doc": "MH"
       },
       {
         "poste": "IRM 1,5T",
@@ -2614,7 +2614,8 @@
       },
       {
         "poste": "ECHO",
-        "doc": "MIHOUBI"
+        "doc": "FERMÉ",
+        "closed": true
       },
       {
         "poste": "CONSULTATION",
@@ -2666,7 +2667,7 @@
       },
       {
         "poste": "TDM OLLIER 4 (SAU)",
-        "doc": "SL/AC"
+        "doc": "AC/HM"
       },
       {
         "poste": "TDM ACHARD 1",
@@ -2684,7 +2685,8 @@
       },
       {
         "poste": "ALLURA",
-        "doc": "HM"
+        "doc": "FERMÉ",
+        "closed": true
       },
       {
         "poste": "1/2 journée libre",
