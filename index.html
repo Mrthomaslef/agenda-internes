@@ -1435,6 +1435,29 @@
       display: flex;
     }
 
+    /* Alerte vacations sans interne */
+    .unc-box { max-width: 460px; border: 2px solid #F59E0B; }
+    .unc-title { font-size: 17px; font-weight: 800; color: #B45309; margin-bottom: 6px; }
+    .unc-sub { font-size: 13px; line-height: 1.4; color: var(--text-muted); margin-bottom: 12px; }
+    .unc-list { display: flex; flex-direction: column; gap: 6px; }
+    .unc-when { font-size: 13px; font-weight: 700; color: #0F172A; }
+    .unc-compact { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.35; padding: 8px 10px; border-radius: 9px; background: #FFFBEB; border: 1px solid #FCD34D; }
+    html[data-theme="dark"] .unc-compact { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.5); }
+    html[data-theme="dark"] .unc-when { color: #F1F5F9; }
+    .unc-day { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .unc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 10px; border-radius: 9px; background: #FFFBEB; border: 1px solid #FCD34D; margin-bottom: 4px; }
+    .unc-row.irm { background: #FEF2F2; border-color: #F87171; }
+    .unc-poste { font-weight: 800; font-size: 14px; color: #0F172A; }
+    .unc-doc { font-size: 12px; color: #475569; }
+    .unc-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 14px -16px -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); position: sticky; bottom: -16px; background: inherit; border-top: 1px solid var(--border); }
+    .unc-actions .btn { touch-action: manipulation; }
+    .unc-force { background: #B45309 !important; border-color: #B45309 !important; }
+    html[data-theme="dark"] .unc-row { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.5); }
+    html[data-theme="dark"] .unc-row.irm { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.6); }
+    html[data-theme="dark"] .unc-poste { color: #F1F5F9; }
+    html[data-theme="dark"] .unc-doc { color: #CBD5E1; }
+    html[data-theme="dark"] .unc-title { color: #FBBF24; }
+
     .modal-box {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -7157,10 +7180,96 @@
         : null;
     }
 
-    function validateAndFixWeekPlanning(monIso, alsoExportPdf = false) {
+    /* Alerte « Vacations sans interne » au moment de fixer la semaine (non bloquante : le chef peut valider quand même) */
+    const CHEF_TO_INTERNE_POSTE = {
+      "IRM 3T": "IRM 3T",
+      "IRM 1,5T": "IRM 1,5T",
+      "IRM": "IRM",
+      "ECHO": "ECHO",
+      "GESTES (C)": "GESTES (C)",
+      "TDM OLLIER 4 (SAU)": "TDM SAU",
+      "TDM ACHARD 1": "SCAN ACHARD",
+      "TDM OLLIER 3": "TDM OLLIER DIAG"
+    };
+
+    function getUncoveredVacations(days) {
+      const out = [];
+      days.forEach(dIso => {
+        const dObj = STATE.schedule && STATE.schedule[dIso];
+        if (!dObj || dObj.holiday || !dObj.byInterne) return;
+        const ch = (STATE.chefsPlanning || {})[dIso];
+        if (!ch) return;
+        ["am", "pm"].forEach(h => {
+          const taken = new Set(Object.values(dObj.byInterne).map(s => s && s[h]).filter(Boolean));
+          const seen = new Set();
+          (ch[h] || []).forEach(x => {
+            const ip = CHEF_TO_INTERNE_POSTE[x.poste];
+            const doc = String(x.doc || "").trim();
+            if (!ip || !doc || /FERM|MAINTENANCE/i.test(doc)) return;
+            if (taken.has(ip) || seen.has(ip)) return;
+            seen.add(ip);
+            out.push({ date: dIso, half: h, poste: ip, doc, isIrm: /^IRM/.test(ip) });
+          });
+        });
+      });
+      return out;
+    }
+
+    function uncEsc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function openUncoveredVacationsModal(targetMon, uncovered, alsoExportPdf) {
+      let box = document.getElementById("modalUncovered");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "modal-backdrop";
+        box.id = "modalUncovered";
+        document.body.appendChild(box);
+      }
+      const friIso = addDaysIso(targetMon, 4);
+      const sorted = uncovered.slice().sort((a, b) => (a.date + a.half).localeCompare(b.date + b.half));
+      const irm = sorted.filter(u => u.isIrm);
+      const others = sorted.filter(u => !u.isIrm);
+      const when = u => `${uncEsc(formatDateFr(u.date))} · ${u.half === "am" ? "matin" : "après-midi"}`;
+      const groups = `
+        ${irm.length ? `
+          <div class="unc-day">🔴 IRM sans interne</div>
+          ${irm.map(u => `
+            <div class="unc-row irm">
+              <span class="unc-poste">${uncEsc(u.poste)}</span>
+              <span class="unc-when">${when(u)}</span>
+              <span class="unc-doc">chef seul : ${uncEsc(u.doc)}</span>
+            </div>`).join("")}` : ""}
+        ${others.length ? `
+          <div class="unc-day" style="margin-top:6px;">Autres vacations sans interne</div>
+          <div class="unc-compact">
+            ${others.map(u => `<div><strong>${uncEsc(u.poste)}</strong> — ${when(u)} <span class="unc-doc">(${uncEsc(u.doc)})</span></div>`).join("")}
+          </div>` : ""}`;
+      const n = uncovered.length;
+      box.innerHTML = `
+        <div class="modal-box unc-box">
+          <div class="unc-title">⚠️ ${irm.length ? `${irm.length} IRM sans interne` : `${n} vacation${n > 1 ? "s" : ""} sans interne`}</div>
+          <div class="unc-sub">Semaine du ${uncEsc(formatDateFr(targetMon))} au ${uncEsc(formatDateFr(friIso))} : ${n > 1 ? "ces vacations ont" : "cette vacation a"} un chef au planning mais <strong>aucun interne affecté</strong>. Vérifie avant de fixer la semaine.</div>
+          <div class="unc-list">${groups}</div>
+          <div class="unc-actions">
+            <button class="btn" onclick="closeModal('modalUncovered')">Corriger le planning</button>
+            <button class="btn btn-primary unc-force" onclick="closeModal('modalUncovered'); validateAndFixWeekPlanning('${targetMon}', ${alsoExportPdf ? "true" : "false"}, true)">Valider quand même</button>
+          </div>
+        </div>`;
+      box.classList.add("open");
+    }
+
+    function validateAndFixWeekPlanning(monIso, alsoExportPdf = false, coverageAccepted = false) {
       requireChefUnlockThen(() => {
         const targetMon = monIso || getMondayOfWeek(currentDateIso);
         const days = [0, 1, 2, 3, 4].map(off => addDaysIso(targetMon, off));
+        recomputeScheduleInPlace(STATE);
+        const uncovered = getUncoveredVacations(days);
+        if (uncovered.length && !coverageAccepted) {
+          openUncoveredVacationsModal(targetMon, uncovered, alsoExportPdf);
+          return;
+        }
         pushChefHistorySnapshot();
         const nowIso = markChefValidationStamp();
 
@@ -7218,6 +7327,9 @@
           validatedAt: nowIso,
           validatedBy: isChefId(selectedInterneId) ? getChefById(selectedInterneId).fullName : "Chef de clinique"
         };
+        if (uncovered.length) {
+          STATE.lockedWeeks[targetMon].uncoveredAccepted = uncovered.map(u => `${u.date} ${u.half.toUpperCase()} ${u.poste} (${u.doc})`);
+        }
 
         selectedForMove = null;
         saveStateLocal();
