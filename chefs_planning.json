@@ -1549,6 +1549,10 @@
   "2026-12-07": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "HAMMOUD"
+      },
+      {
         "poste": "GESTES (C)",
         "doc": "HM"
       },
@@ -1611,6 +1615,10 @@
   "2026-12-08": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "YA"
+      },
+      {
         "poste": "GESTES (C)",
         "doc": "HM"
       },
@@ -1670,6 +1678,10 @@
   },
   "2026-12-09": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "THEVENIN ET SL"
+      },
       {
         "poste": "GESTES (C)",
         "doc": "TL"
@@ -1739,6 +1751,10 @@
   "2026-12-10": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "AL"
+      },
+      {
         "poste": "ECHO 2 (DIAG)",
         "doc": "AC"
       },
@@ -1804,6 +1820,10 @@
   "2026-12-11": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "TL"
+      },
+      {
         "poste": "ECHO 2 (DIAG)",
         "doc": "YANG"
       },
@@ -1817,11 +1837,11 @@
       },
       {
         "poste": "IRM 3T",
-        "doc": "HM"
+        "doc": "YA"
       },
       {
         "poste": "IRM 1,5T",
-        "doc": "YA"
+        "doc": "HM"
       }
     ],
     "pm": [
@@ -1838,10 +1858,6 @@
         "doc": "AC/SL"
       },
       {
-        "poste": "IRM",
-        "doc": "TL"
-      },
-      {
         "poste": "CONSULTATION",
         "doc": "INTERNES"
       },
@@ -1849,11 +1865,14 @@
         "poste": "STAFF",
         "doc": "Mihoubi MPR Rhumato"
       }
-    ],
-    "notes": "HM 14h15 COURS DU HANCHE"
+    ]
   },
   "2026-12-14": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "HAMMOUD"
+      },
       {
         "poste": "ECHO 2 (DIAG)",
         "doc": "FERME (1er jour AE)"
@@ -1919,6 +1938,10 @@
   },
   "2026-12-15": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "YA"
+      },
       {
         "poste": "ECHO 2 (DIAG)",
         "doc": "AE"
@@ -1986,6 +2009,10 @@
   },
   "2026-12-16": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "THEVENIN ET SL"
+      },
       {
         "poste": "GESTES (C)",
         "doc": "TL"
@@ -2056,6 +2083,10 @@
   "2026-12-17": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "AL"
+      },
+      {
         "poste": "ECHO 2 (DIAG)",
         "doc": "AC"
       },
@@ -2121,6 +2152,10 @@
   "2026-12-18": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "TL"
+      },
+      {
         "poste": "ECHO 2 (DIAG)",
         "doc": "YANG"
       },
@@ -2134,11 +2169,11 @@
       },
       {
         "poste": "IRM 3T",
-        "doc": "HM"
+        "doc": "YA"
       },
       {
         "poste": "IRM 1,5T",
-        "doc": "YA"
+        "doc": "HM"
       }
     ],
     "pm": [
@@ -2153,6 +2188,10 @@
       {
         "poste": "TDM ACHARD 1",
         "doc": "AC/SL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "TL"
       },
       {
         "poste": "CONSULTATION",
@@ -2170,6 +2209,11 @@
   },
   "2026-12-21": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
       {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
@@ -2232,6 +2276,11 @@
   },
   "2026-12-22": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
       {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
@@ -2298,6 +2347,11 @@
   },
   "2026-12-23": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
       {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
@@ -2372,6 +2426,11 @@
   "2026-12-24": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
         "closed": true
@@ -2437,11 +2496,21 @@
     "notes": "RUBINI HM"
   },
   "2026-12-25": {
-    "am": [],
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "JOYEUX NOEL !!"
+      }
+    ],
     "pm": []
   },
   "2026-12-28": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
       {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
@@ -2503,6 +2572,11 @@
   },
   "2026-12-29": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
       {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
@@ -2566,6 +2640,11 @@
   },
   "2026-12-30": {
     "am": [
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
       {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
@@ -2637,6 +2716,11 @@
   "2026-12-31": {
     "am": [
       {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
         "poste": "GESTES (C)",
         "doc": "FERMÉ",
         "closed": true
@@ -2696,7 +2780,12 @@
     ]
   },
   "2027-01-01": {
-    "am": [],
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "BONNE ANNEE 2027 !"
+      }
+    ],
     "pm": []
   }
 }
