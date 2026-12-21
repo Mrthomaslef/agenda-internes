@@ -3902,9 +3902,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       return STATE.interneGardes[iso];
     }
 
+    function getInterneGardeName(iso) {
+      const g = getInterneGardeInfo(iso);
+      if (!g) return "";
+      if (g.isRadioB && g.interneId) {
+        const i = STATE.internes.find(x => x.id === g.interneId);
+        if (i) return i.shortName || i.name || g.interneName || "";
+      }
+      return g.interneName || g.nom || g.rawName || g.rawLabel || "";
+    }
+
+    function renderChefGardePill(iso, small = false) {
+      const nom = getInterneGardeName(iso);
+      const style = small ? ' style="padding:1px 6px; font-size:9.5px;"' : '';
+      return `<span class="perso-garde-pill"${style} title="${nom ? 'Interne de garde avec vous : ' + nom : 'Interne de garde non renseigné'}">🌙 Garde${nom ? ' · avec ' + nom : ''}</span>`;
+    }
+
     function renderInterneGardeCellHtml(iso, compact = false) {
       const g = getInterneGardeInfo(iso);
-      if (!g || !g.nom) return `<span style="color:#CBD5E1">—</span>`;
+      if (!g || !getInterneGardeName(iso)) return `<span style="color:#CBD5E1">—</span>`;
       if (g.isRadioB && g.interneId) {
         const iObj = getInterneById(g.interneId);
         const isMe = (selectedInterneId !== "all" && g.interneId === selectedInterneId) ? "highlight-me" : "";
@@ -3921,7 +3937,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           ${rgTag}
         </span>`;
       }
-      return `<span style="font-size:11px; font-weight:600; color:#475569;" title="Interne de garde Cochin (hors Radio B) : ${g.nom}">🌙 ${g.nom}</span>`;
+      return `<span style="font-size:11px; font-weight:600; color:#475569;" title="Interne de garde Cochin (hors Radio B) : ${getInterneGardeName(iso)}">🌙 ${getInterneGardeName(iso)}</span>`;
     }
 
     function getPosteClass(poste) {
@@ -8869,12 +8885,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const intSatLabel = gIntSat
         ? (gIntSat.isRadioB && gIntSat.interneId
           ? `🌙 Int: <strong>${getInterneById(gIntSat.interneId).shortName}</strong>`
-          : `🌙 Int: ${gIntSat.rawLabel || "Radio A"}`)
+          : `🌙 Int: ${getInterneGardeName(satIso) || "Radio A"}`)
         : "";
       const intSunLabel = gIntSun
         ? (gIntSun.isRadioB && gIntSun.interneId
           ? `🌙 Int: <strong>${getInterneById(gIntSun.interneId).shortName}</strong> (RG lun.)`
-          : `🌙 Int: ${gIntSun.rawLabel || "Radio A"}`)
+          : `🌙 Int: ${getInterneGardeName(sunIso) || "Radio A"}`)
         : "";
       return `
         <div class="weekend-gardes-compact">
@@ -9077,7 +9093,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="month-cell ${dIso === currentDateIso ? 'today' : ''}" onclick="setCurrentDate('${dIso}'); setPlanningMode('week');">
               <div style="display:flex; justify-content:space-between; font-weight:800; font-size:12px;">
                 <span>${formatDateFr(dIso)}</span>
-                ${sl.isGarde ? '<span class="perso-garde-pill" style="padding:1px 6px; font-size:9.5px;">Garde</span>' : ''}
+                ${sl.isGarde ? renderChefGardePill(dIso, true) : ''}
               </div>
               ${sl.am.length ? sl.am.map(p => `<span class="poste-pill ${getPosteClass(p)}" style="font-size:11px; padding:3px 6px;">${getPosteCleanLabel(p, "am")}</span>`).join(" ") : `<span class="poste-pill poste-off" style="font-size:11px; padding:3px 6px;">Libre</span>`}
               ${sl.pm.length ? sl.pm.map(p => `<span class="poste-pill ${getPosteClass(p)}" style="font-size:11px; padding:3px 6px;">${getPosteCleanLabel(p, "pm")}</span>`).join(" ") : `<span class="poste-pill poste-off" style="font-size:11px; padding:3px 6px;">Libre</span>`}
@@ -9118,7 +9134,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <span class="perso-day-dow">${dFullNames[offset]}</span>
                 <span class="perso-day-date">${String(dd).padStart(2, "0")}/${String(mm).padStart(2, "0")}</span>
               </div>
-              ${sl.isGarde ? `<span class="perso-garde-pill">🌙 Garde</span>` : ``}
+              ${sl.isGarde ? renderChefGardePill(dIso) : ``}
             </div>
             <div class="perso-day-slots">
               <div class="perso-slot-block">
@@ -9133,7 +9149,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
         `;
       });
-      cardsHtml += `</div></div>`;
+      const weBadges = [[5, "Samedi"], [6, "Dimanche"]].map(([off, lbl]) => {
+        const wIso = addDaysIso(monIso, off);
+        if (!getChefSlotsForDate(wIso, chef).isGarde) return "";
+        const nom = getInterneGardeName(wIso);
+        return `<span class="perso-garde-pill">🌙 Garde ${lbl} ${formatDateFr(wIso)}${nom ? ' · avec ' + nom : ''}</span>`;
+      }).filter(Boolean);
+      const weHtml = weBadges.length ? `<div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">${weBadges.join("")}</div>` : "";
+      cardsHtml += `</div>${weHtml}</div>`;
       return cardsHtml;
     }
 
@@ -9240,7 +9263,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       let gardeRowHtml = `<tr><td><span class="poste-pill poste-rg">GARDE SENIOR</span></td>`;
       days.forEach(dIso => {
         const g = STATE.chefsGardes ? STATE.chefsGardes[dIso] : null;
-        gardeRowHtml += `<td>${g && g.noms ? `<span class="garde-name" style="font-weight:700; color:#B91C1C;" title="Dr ${g.noms.join(", ")}"><span class="garde-dr">Dr </span>${g.noms.join(", ")}</span>` : '—'}</td>`;
+        const intNom = getInterneGardeName(dIso);
+        gardeRowHtml += `<td>${g && g.noms ? `<span class="garde-name" style="font-weight:700; color:#B91C1C;" title="Dr ${g.noms.join(", ")}"><span class="garde-dr">Dr </span>${g.noms.join(", ")}</span>` : '—'}${intNom ? `<div style="font-size:11px; font-weight:600; color:#475569; margin-top:2px;">🌙 Int : ${intNom}</div>` : ''}</td>`;
       });
       gardeRowHtml += `</tr>`;
 
@@ -9496,7 +9520,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       let gardeRowHtml = `<tr><td><span class="poste-pill poste-rg">GARDE SENIOR</span></td>`;
       days.forEach(dIso => {
         const g = STATE.chefsGardes ? STATE.chefsGardes[dIso] : null;
-        gardeRowHtml += `<td>${g && g.noms ? `<span class="garde-name" style="font-weight:700; color:#B91C1C;" title="Dr ${g.noms.join(", ")}"><span class="garde-dr">Dr </span>${g.noms.join(", ")}</span>` : '—'}</td>`;
+        const intNom = getInterneGardeName(dIso);
+        gardeRowHtml += `<td>${g && g.noms ? `<span class="garde-name" style="font-weight:700; color:#B91C1C;" title="Dr ${g.noms.join(", ")}"><span class="garde-dr">Dr </span>${g.noms.join(", ")}</span>` : '—'}${intNom ? `<div style="font-size:11px; font-weight:600; color:#475569; margin-top:2px;">🌙 Int : ${intNom}</div>` : ''}</td>`;
       });
       gardeRowHtml += `</tr>`;
 
@@ -9625,7 +9650,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       let gardeRowHtml = `<tr><td><span class="poste-pill poste-rg">GARDE</span></td>`;
       days.forEach(dIso => {
         const g = STATE.chefsGardes ? STATE.chefsGardes[dIso] : null;
-        gardeRowHtml += `<td>${g && g.noms ? `<span class="garde-name" style="font-weight:700; color:#B91C1C;" title="Dr ${g.noms.join(", ")}"><span class="garde-dr">Dr </span>${g.noms.join(", ")}</span>` : '—'}</td>`;
+        const intNom = getInterneGardeName(dIso);
+        gardeRowHtml += `<td>${g && g.noms ? `<span class="garde-name" style="font-weight:700; color:#B91C1C;" title="Dr ${g.noms.join(", ")}"><span class="garde-dr">Dr </span>${g.noms.join(", ")}</span>` : '—'}${intNom ? `<div style="font-size:11px; font-weight:600; color:#475569; margin-top:2px;">🌙 Int : ${intNom}</div>` : ''}</td>`;
       });
       gardeRowHtml += `</tr>`;
 
