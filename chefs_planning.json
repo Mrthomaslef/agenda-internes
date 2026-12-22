@@ -2787,5 +2787,1321 @@
       }
     ],
     "pm": []
+  },
+  "2027-01-04": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "HAMMOUD"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "YA"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "TL"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "TL"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "TL méta OS"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "YA"
+      },
+      {
+        "poste": "IRM",
+        "doc": "FEYDY/AE"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "HM"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "HM(Cirtal/Ewing)"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "notes": "MH"
+  },
+  "2027-01-05": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "YANG"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "SL"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "AL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "HM"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "SL"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Chef et AL sarcomes"
+      }
+    ],
+    "notes": "YA DRAPE"
+  },
+  "2027-01-06": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "THEVENIN ET SL"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "AE"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "YANG"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "MOUTOUNET"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "SEROR"
+      },
+      {
+        "poste": "IRM",
+        "doc": "SL"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "STAFF",
+        "doc": "YANG(Rachis/Rhumato OS)"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ]
+  },
+  "2027-01-07": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "AL"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AC"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "RUBINI"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "SL"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "AL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "AC"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MD"
+      },
+      {
+        "poste": "ALLURA",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "FEYDY"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ]
+  },
+  "2027-01-08": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "YANG"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "FEYDY"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AC"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "AE"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "SL"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "AC (pas de biopsie)"
+      },
+      {
+        "poste": "IRM",
+        "doc": "TL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "AE"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Mihoubi MPR Rhumato"
+      }
+    ],
+    "notes": "HM"
+  },
+  "2027-01-11": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "HAMMOUD"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "TL"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "TL"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "TL méta OS"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "TL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "FEYDY/AE"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "HM"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "HM(Cirtal/Ewing)"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "notes": "YA"
+  },
+  "2027-01-12": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "YANG"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM/SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "DRAPE"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "AL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "HM"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "SL"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MH"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "SL"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Chef et AL Sarcomes"
+      }
+    ]
+  },
+  "2027-01-13": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "THEVENIN ET SL"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "MH/AE"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "DRAPE/YANG"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "MOUTOUNET"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "DRAPE"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "SEROR"
+      },
+      {
+        "poste": "IRM",
+        "doc": "SL"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "TL"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "MH"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "YANG(Rachis/Rhumato OS)"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ]
+  },
+  "2027-01-14": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "AL"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "RUBINI"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "SL"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "AL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "MH"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MD"
+      },
+      {
+        "poste": "ALLURA",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "FEYDY"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ],
+    "notes": "AC"
+  },
+  "2027-01-15": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "YANG"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "AE"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "HM"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "SL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "MH/INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "AE"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "MIHOUBI (MPR RHUMATO)"
+      }
+    ],
+    "notes": "Confrontations Anapath 14h/16h"
+  },
+  "2027-01-18": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "HAMMOUD"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "STAFF",
+        "doc": "HM méta OS"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "HM"
+      },
+      {
+        "poste": "IRM",
+        "doc": "AE"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "STAFF",
+        "doc": "HM Cirtal /Ewing"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "notes": "TL YA FEYDY"
+  },
+  "2027-01-19": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "YANG"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "HM"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "DRAPE"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "AL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "FERMÉ",
+        "closed": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "HM"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MH"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "INTERNES"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Chef Sarcomes"
+      }
+    ],
+    "notes": "MIHOUBI/KHALED CS MOC matin SL"
+  },
+  "2027-01-20": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "THEVENIN"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "MH/AE"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "DRAPE/YANG"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "MOUTOUNET"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "DRAPE"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "MH"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "STAFF",
+        "doc": "YANG(Rachis/Rhumato OS)"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ],
+    "notes": "SEROR"
+  },
+  "2027-01-21": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "AL"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "HM"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "AL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "MH"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MD"
+      },
+      {
+        "poste": "ALLURA",
+        "doc": "HM"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ],
+    "notes": "AC RUBINI"
+  },
+  "2027-01-22": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "YANG"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "AE"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "HM"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "SL"
+      },
+      {
+        "poste": "IRM",
+        "doc": "TL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "MH/INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "AE"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Mihoubi MPR Rhumato"
+      }
+    ],
+    "notes": "SL DU HANCHE 9h/11h"
+  },
+  "2027-01-25": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "HAMMOUD"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "YA"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "TL"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "TL"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "HM"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "YA"
+      },
+      {
+        "poste": "IRM",
+        "doc": "FEYDY/AE"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "HM"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "HM"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "SL/MH",
+        "demiOff": true
+      }
+    ]
+  },
+  "2027-01-26": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "YA"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AE"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "DRAPE/YANG"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "AL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "HM"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "MH/AL"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MH"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "YA"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Chef et AL Sarcomes"
+      }
+    ]
+  },
+  "2027-01-27": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "THEVENIN ET SL"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "TL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "YA"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "MH/AE"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "DRAPE/YANG"
+      },
+      {
+        "poste": "IRM 1,5T",
+        "doc": "MOUTOUNET"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "DRAPE"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AE"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "YA/MH"
+      },
+      {
+        "poste": "IRM",
+        "doc": "SL"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "MIHOUBI"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "TL"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "MH"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "YANG(Rachis/Rhumato OS)"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "HM",
+        "demiOff": true
+      }
+    ],
+    "notes": "MD SEROR"
+  },
+  "2027-01-28": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "AL"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "AC"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "RUBINI"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "MH"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "HM"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "SL"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "SL"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "AL/MH"
+      },
+      {
+        "poste": "IRM",
+        "doc": "AC"
+      },
+      {
+        "poste": "ECHO",
+        "doc": "FERMÉ",
+        "closed": true
+      },
+      {
+        "poste": "ALLURA",
+        "doc": "HM"
+      },
+      {
+        "poste": "1/2 journée libre",
+        "doc": "TL/YA/AE",
+        "demiOff": true
+      }
+    ]
+  },
+  "2027-01-29": {
+    "am": [
+      {
+        "poste": "ECHO",
+        "doc": "TL"
+      },
+      {
+        "poste": "ECHO 2 (DIAG)",
+        "doc": "YANG"
+      },
+      {
+        "poste": "GESTES (C)",
+        "doc": "MH/AE"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "AC"
+      },
+      {
+        "poste": "TDM ACHARD 1",
+        "doc": "YA"
+      },
+      {
+        "poste": "IRM 3T",
+        "doc": "HM"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "SL"
+      }
+    ],
+    "pm": [
+      {
+        "poste": "GESTES (C)",
+        "doc": "YA"
+      },
+      {
+        "poste": "TDM OLLIER 4 (SAU)",
+        "doc": "HM"
+      },
+      {
+        "poste": "TDM OLLIER 3",
+        "doc": "AC/SL"
+      },
+      {
+        "poste": "CONSULTATION",
+        "doc": "MH/INTERNES"
+      },
+      {
+        "poste": "UCSA",
+        "doc": "AE"
+      },
+      {
+        "poste": "STAFF",
+        "doc": "Mihoubi MPR Rhumato"
+      }
+    ],
+    "notes": "Session DU ICAL"
   }
 }
